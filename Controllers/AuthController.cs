@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using v2.middle;
 using v2.models;
-
 namespace v2.Controllers
 {
     [Route("api/auth")]
@@ -18,7 +17,7 @@ namespace v2.Controllers
         }
 
         [HttpPost("register")]
-        public async Task<IActionResult> Register([FromBody] RegisterDto dto)
+        public async Task<IActionResult> Register([FromBody] Dto.RegisterDto dto)
         {
             if (dto.Password != dto.PasswordConfirmation) return BadRequest("Passwords do not match");
 
@@ -38,7 +37,7 @@ namespace v2.Controllers
         }
 
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] LoginDto dto)
+        public async Task<IActionResult> Login([FromBody] Dto.LoginDto dto)
         {
             var user = _context.Users.FirstOrDefault(u => u.Username == dto.Username);
             if (user == null || !BCrypt.Net.BCrypt.Verify(dto.Password, user.PasswordHash))
@@ -53,6 +52,6 @@ namespace v2.Controllers
 
             return Ok(new { AccessToken = accessToken, RefreshToken = refreshToken });
         }
-
+ 
     }
 }

@@ -50,9 +50,9 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "dependencies": {
-            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+            "BCrypt.Net-Next": {
               "target": "Package",
-              "version": "[9.0.13, )"
+              "version": "[4.0.3, )"
             },
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
@@ -74,17 +74,9 @@
               "target": "Package",
               "version": "[10.1.2, )"
             },
-            "Swashbuckle.Core": {
-              "target": "Package",
-              "version": "[5.6.0, )"
-            },
             "System.IdentityModel.Tokens.Jwt": {
               "target": "Package",
               "version": "[8.15.0, )"
-            },
-            "TGolla.Swashbuckle.AspNetCore": {
-              "target": "Package",
-              "version": "[6.0.0, )"
             }
           },
           "imports": [
